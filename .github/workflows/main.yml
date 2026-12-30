@@ -1,0 +1,40 @@
+
+name: Python Test Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  python-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute Python Code
+        run: |
+          python -u <<'PYTHON'
+          import time
+          import platform
+
+          print("[1/5] Starting script...")
+          time.sleep(2)
+
+          print("[2/5] Checking operating system...")
+          print(platform.system())
+          time.sleep(2)
+
+          print("[3/5] Starting loop...")
+
+          for i in range(1, 11):
+              print(f"Running step {i}/10")
+              time.sleep(2)
+
+          print("[4/5] Loop completed.")
+          time.sleep(2)
+
+          print("[5/5] Finished successfully.")
+          PYTHON
